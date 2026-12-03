@@ -5,26 +5,26 @@ buildscript {
                 because("previous versions have vulnerabilities")
             }
             // spring-boot-gradle-plugin -> spring-boot-buildpack-platform pulls a vulnerable jackson
-            classpath ('com.fasterxml.jackson.core:jackson-databind:2.22.3') {
+            classpath ('com.fasterxml.jackson.core:jackson-databind:2.22.4') {
                 because("previous versions have vulnerabilities")
             }
-            classpath ('com.fasterxml.jackson.core:jackson-core:2.22.3') {
+            classpath ('com.fasterxml.jackson.core:jackson-core:2.22.4') {
                 because("previous versions have vulnerabilities")
             }
             // spring-boot-gradle-plugin 4.x uses Jackson 3
-            classpath ('tools.jackson.core:jackson-databind:3.1.7') {
+            classpath ('tools.jackson.core:jackson-databind:3.1.9') {
                 because("previous versions have vulnerabilities")
             }
-            classpath ('tools.jackson.core:jackson-core:3.1.7') {
+            classpath ('tools.jackson.core:jackson-core:3.1.9') {
                 because("previous versions have vulnerabilities")
             }
-            classpath ('org.apache.httpcomponents.client5:httpclient5:5.6.3') {
+            classpath ('org.apache.httpcomponents.client5:httpclient5:5.6.5') {
                 because("previous versions have vulnerabilities")
             }
-            classpath ('org.apache.httpcomponents.core5:httpcore5:5.4.3') {
+            classpath ('org.apache.httpcomponents.core5:httpcore5:5.4.4') {
                 because("previous versions have vulnerabilities")
             }
-            classpath ('org.apache.httpcomponents.core5:httpcore5-h2:5.4.3') {
+            classpath ('org.apache.httpcomponents.core5:httpcore5-h2:5.4.4') {
                 because("previous versions have vulnerabilities")
             }
         }
@@ -35,7 +35,7 @@ plugins {
     id "java"
     id 'checkstyle'
     id 'io.freefair.lombok' version '8.0.1'
-    id 'org.springframework.boot' version '4.1.1'
+    id 'org.springframework.boot' version '4.1.3'
 }
 
 group = 'com.epam.aidial'
@@ -97,7 +97,7 @@ dependencies {
     implementation 'com.azure:azure-identity:1.15.3'
     implementation 'com.azure:azure-identity-extensions:1.2.7'
     implementation 'com.azure:azure-security-keyvault-secrets:4.8.3'
-    implementation 'org.springframework.vault:spring-vault-core:4.0.3'
+    implementation 'org.springframework.vault:spring-vault-core:4.0.5'
     implementation 'software.amazon.awssdk:secretsmanager:2.30.27'
     implementation 'com.google.cloud:google-cloud-secretmanager:2.59.0'
     implementation 'com.google.cloud.sql:postgres-socket-factory:1.28.0'
@@ -109,7 +109,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    implementation platform('tools.jackson:jackson-bom:3.1.7') // Spring Boot 4.1.1 manages 3.1.5, which has vulnerabilities
+    implementation platform('tools.jackson:jackson-bom:3.1.9') // Spring Boot 4.1.3 manages 3.1.8; pin to the latest patch for security fixes
+    implementation platform('io.netty:netty-bom:4.2.21.Final') // Spring Boot 4.1.3 manages 4.2.20; pin to the latest patch for security fixes
     implementation 'tools.jackson.core:jackson-databind'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-aspectj'
@@ -126,7 +127,7 @@ dependencies {
     implementation 'info.picocli:picocli-spring-boot-starter:4.7.6'
 
     implementation 'com.h2database:h2'
-    implementation 'org.postgresql:postgresql'
+    implementation 'org.postgresql:postgresql:42.7.15' // Spring Boot 4.1.3 manages 42.7.14; pin to the latest patch for security fixes
     implementation 'com.microsoft.sqlserver:mssql-jdbc'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.data:spring-data-envers'
@@ -176,7 +177,6 @@ dependencies {
     testImplementation 'org.mockito:mockito-junit-jupiter'
     testImplementation 'org.assertj:assertj-core'
     testImplementation 'org.apache.commons:commons-lang3'
-    testImplementation 'io.jsonwebtoken:jjwt:0.9.1'
     testImplementation 'net.javacrumbs.json-unit:json-unit-assertj:4.1.0'
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
     testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
@@ -186,28 +186,58 @@ dependencies {
     testImplementation 'io.opentelemetry:opentelemetry-sdk-testing'
 
     constraints {
-        implementation ('com.fasterxml.jackson.core:jackson-databind:2.22.3') {
+        implementation ('com.fasterxml.jackson.core:jackson-databind:2.22.4') {
             because("previous versions have vulnerabilities")
         }
-        implementation ('com.fasterxml.jackson.core:jackson-core:2.22.2') {
+        implementation ('com.fasterxml.jackson.core:jackson-core:2.22.4') {
             because("previous versions have vulnerabilities")
         }
-        implementation ('org.apache.tomcat.embed:tomcat-embed-core:11.0.25') {
+        implementation ('org.apache.tomcat.embed:tomcat-embed-core:11.0.29') {
+            because("previous versions have vulnerabilities")
+        }
+        implementation ('org.apache.tomcat.embed:tomcat-embed-websocket:11.0.29') {
+            because("previous versions have vulnerabilities")
+        }
+        implementation ('io.netty:netty-tcnative-boringssl-static:2.0.86.Final') {
+            because("previous versions have vulnerabilities")
+        }
+        implementation ('io.netty:netty-tcnative-classes:2.0.86.Final') {
+            because("keep in line with netty-tcnative-boringssl-static")
+        }
+        implementation ('org.conscrypt:conscrypt-openjdk-uber:2.10.0') {
+            because("previous versions have vulnerabilities; pulled in by google-cloud-secretmanager")
+        }
+        implementation ('org.bouncycastle:bcprov-jdk18on:1.87') {
+            because("previous versions have vulnerabilities")
+        }
+        implementation ('org.ow2.asm:asm:9.11.1') {
+            because("previous versions have vulnerabilities")
+        }
+        implementation ('org.ow2.asm:asm-commons:9.11.1') {
+            because("previous versions have vulnerabilities")
+        }
+        implementation ('org.ow2.asm:asm-tree:9.11.1') {
+            because("previous versions have vulnerabilities")
+        }
+        implementation ('org.ow2.asm:asm-analysis:9.11.1') {
+            because("previous versions have vulnerabilities")
+        }
+        implementation ('org.ow2.asm:asm-util:9.11.1') {
             because("previous versions have vulnerabilities")
         }
         implementation("io.grpc:grpc-netty-shaded:1.75.0") {
             because("previous versions have vulnerabilities")
         }
-        implementation("io.vertx:vertx-core:4.5.27") {
+        implementation("io.vertx:vertx-core:4.5.36") {
             because("previous versions have vulnerabilities")
         }
-        implementation("io.vertx:vertx-web-client:4.5.27") {
+        implementation("io.vertx:vertx-web-client:4.5.36") {
             because("previous versions have vulnerabilities")
         }
-        implementation("io.vertx:vertx-web-common:4.5.27") {
+        implementation("io.vertx:vertx-web-common:4.5.36") {
             because("previous versions have vulnerabilities")
         }
-        implementation("io.vertx:vertx-auth-common:4.5.27") {
+        implementation("io.vertx:vertx-auth-common:4.5.36") {
             because("previous versions have vulnerabilities")
         }
         checkstyle ('com.google.guava:guava:33.7.2-jre') {
@@ -219,14 +249,20 @@ dependencies {
         checkstyle ('org.codehaus.plexus:plexus-utils:4.0.3') {
             because("previous versions have vulnerabilities")
         }
-        checkstyle ('org.apache.httpcomponents.client5:httpclient5:5.6.3') {
+        checkstyle ('org.apache.httpcomponents.client5:httpclient5:5.6.5') {
             because("previous versions have vulnerabilities")
         }
-        checkstyle ('org.apache.httpcomponents.core5:httpcore5:5.4.3') {
+        checkstyle ('org.apache.httpcomponents.core5:httpcore5:5.4.4') {
             because("previous versions have vulnerabilities")
         }
-        checkstyle ('org.apache.httpcomponents.core5:httpcore5-h2:5.4.3') {
+        checkstyle ('org.apache.httpcomponents.core5:httpcore5-h2:5.4.4') {
             because("previous versions have vulnerabilities")
+        }
+        checkstyle ('commons-codec:commons-codec:1.21.0') {
+            because("previous versions have vulnerabilities")
+        }
+        testImplementation ('org.objenesis:objenesis:3.6') {
+            because("previous versions have vulnerabilities; pulled in by mockito")
         }
     }
 }

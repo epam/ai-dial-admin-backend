@@ -37,6 +37,12 @@ dependencies {
     }
 }
 
+configurations {
+    // The antlr plugin makes 'api' extend 'antlr', which leaks the ANTLR tool (antlr4, ST4, icu4j, ...)
+    // into the runtime classpath and the application jar. Only antlr4-runtime is needed at runtime.
+    api.setExtendsFrom(api.extendsFrom - [antlr])
+}
+
 generateGrammarSource {
     //dependsOn generateLuminary
 

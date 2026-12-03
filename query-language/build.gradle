@@ -31,8 +31,9 @@ dependencies {
 
     api project(':expressions-parser')
 
-    implementation 'tools.jackson.core:jackson-databind:3.1.7'
+    implementation 'tools.jackson.core:jackson-databind:3.1.9'
     implementation 'org.hibernate:hibernate-validator:8.0.2.Final'
+    implementation 'org.antlr:antlr4-runtime:4.13.2'
 
     implementation 'org.apache.commons:commons-lang3:3.18.0'
     implementation 'com.google.guava:guava:33.7.2-jre'
@@ -46,6 +47,21 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testImplementation 'org.mockito:mockito-core:5.15.2'
     testImplementation 'org.mockito:mockito-junit-jupiter:5.15.2'
+
+    constraints {
+        implementation('jakarta.validation:jakarta.validation-api:3.1.1') {
+            because("previous versions have vulnerabilities; pulled in by hibernate-validator")
+        }
+        testImplementation('org.objenesis:objenesis:3.6') {
+            because("previous versions have vulnerabilities; pulled in by mockito")
+        }
+    }
+}
+
+configurations {
+    // The antlr plugin makes 'api' extend 'antlr', which leaks the ANTLR tool (antlr4, ST4, icu4j, ...)
+    // into the runtime classpath and the application jar. Only antlr4-runtime is needed at runtime.
+    api.setExtendsFrom(api.extendsFrom - [antlr])
 }
 
 generateGrammarSource {
