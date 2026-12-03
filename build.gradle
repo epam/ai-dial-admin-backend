@@ -18,13 +18,13 @@ buildscript {
             classpath ('tools.jackson.core:jackson-core:3.1.9') {
                 because("previous versions have vulnerabilities")
             }
-            classpath ('org.apache.httpcomponents.client5:httpclient5:5.6.3') {
+            classpath ('org.apache.httpcomponents.client5:httpclient5:5.6.5') {
                 because("previous versions have vulnerabilities")
             }
-            classpath ('org.apache.httpcomponents.core5:httpcore5:5.4.3') {
+            classpath ('org.apache.httpcomponents.core5:httpcore5:5.4.4') {
                 because("previous versions have vulnerabilities")
             }
-            classpath ('org.apache.httpcomponents.core5:httpcore5-h2:5.4.3') {
+            classpath ('org.apache.httpcomponents.core5:httpcore5-h2:5.4.4') {
                 because("previous versions have vulnerabilities")
             }
         }
@@ -249,14 +249,20 @@ dependencies {
         checkstyle ('org.codehaus.plexus:plexus-utils:4.0.3') {
             because("previous versions have vulnerabilities")
         }
-        checkstyle ('org.apache.httpcomponents.client5:httpclient5:5.6.3') {
+        checkstyle ('org.apache.httpcomponents.client5:httpclient5:5.6.5') {
             because("previous versions have vulnerabilities")
         }
-        checkstyle ('org.apache.httpcomponents.core5:httpcore5:5.4.3') {
+        checkstyle ('org.apache.httpcomponents.core5:httpcore5:5.4.4') {
             because("previous versions have vulnerabilities")
         }
-        checkstyle ('org.apache.httpcomponents.core5:httpcore5-h2:5.4.3') {
+        checkstyle ('org.apache.httpcomponents.core5:httpcore5-h2:5.4.4') {
             because("previous versions have vulnerabilities")
+        }
+        checkstyle ('commons-codec:commons-codec:1.21.0') {
+            because("previous versions have vulnerabilities")
+        }
+        testImplementation ('org.objenesis:objenesis:3.6') {
+            because("previous versions have vulnerabilities; pulled in by mockito")
         }
     }
 }
