@@ -10,14 +10,14 @@ on:
         default: false
         description: Promote release to stable (for release-* branches only)
 
-permissions:
-  contents: write
-  packages: write
-  security-events: write
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write # version commit, tag, GitHub release, dependency graph
+  packages: write # image push, package publish
+  security-events: write # Trivy SARIF upload
 
 jobs:
   release:
@@ -26,4 +26,6 @@ jobs:
       promote: ${{ github.event_name == 'workflow_dispatch' && inputs.promote }}
       trivy-severity: "CRITICAL,HIGH,MEDIUM,LOW"
       trivy-severity-for-sarif: "CRITICAL,HIGH,MEDIUM,LOW"
+      platforms: "linux/amd64,linux/arm64"
+      dockerhub-enabled: true
     secrets: inherit
