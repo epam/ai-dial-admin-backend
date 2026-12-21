@@ -31,12 +31,12 @@ dependencies {
 
     api project(':expressions-parser')
 
-    implementation 'tools.jackson.core:jackson-databind:3.1.9'
+    implementation 'tools.jackson.core:jackson-databind:3.1.10'
     implementation 'org.hibernate:hibernate-validator:8.0.2.Final'
     implementation 'org.antlr:antlr4-runtime:4.13.2'
 
     implementation 'org.apache.commons:commons-lang3:3.18.0'
-    implementation 'com.google.guava:guava:33.7.2-jre'
+    implementation 'com.google.guava:guava:33.8.0-jre'
 
     implementation 'org.jetbrains:annotations:26.0.2'
 
