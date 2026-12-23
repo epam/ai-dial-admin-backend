@@ -298,6 +298,13 @@ The service will automatically extract and propagate the trace context. If no tr
 | management.endpoint.health.show-details | MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS | always | No | - | Show health information      |
 | management.server.port | MANAGEMENT_SERVER_PORT | 9464 | No | - | Actuator endpoints port      |
 
+When the management port differs from the application port, the exposed `/actuator/prometheus` endpoint is accessible
+without authentication in all security modes. Configure Prometheus to scrape the management port (by default,
+`http://<host>:9464/actuator/prometheus`). Do not expose this port through public ingress; restrict access to
+Prometheus at the network level, for example with a Kubernetes NetworkPolicy. In `oidc` and `basic` modes,
+only GET and HEAD are permitted for Prometheus, other actuator endpoints remain restricted, and Prometheus is not
+opened if the management and application ports are shared. The REST API security mode is unchanged.
+
 ## Datasource Configuration
 
 | Setting                        | Environment Variable              | Default                                             | Required | Applied when | Description                                                                                                                                            |
