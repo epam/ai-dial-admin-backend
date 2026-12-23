@@ -8,7 +8,7 @@ All notable infrastructure-relevant changes to this project will be documented i
 
 #### Observability and Security
 
-- When the management port is separate from the application port, `/actuator/prometheus` no longer requires authentication in `oidc` or `basic` mode. No configuration variables were added.
+- When the management port is separate from the application port, GET and HEAD requests to `/actuator/prometheus` no longer require authentication in `oidc` or `basic` mode. Other methods remain blocked. No configuration variables were added.
 - Before upgrading, restrict access to the management port (default `9464`) at the network level and do not expose it through public ingress. If the management and application ports are shared, metrics remain closed in `oidc` and `basic` modes.
 
 ---

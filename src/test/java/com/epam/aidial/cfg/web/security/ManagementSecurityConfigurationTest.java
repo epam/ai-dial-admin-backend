@@ -50,7 +50,14 @@ class ManagementSecurityConfigurationTest {
             var response = get(managementPort, "/actuator/prometheus");
             assertThat(response.statusCode()).isEqualTo(200);
             assertThat(response.body()).contains("jvm_memory_used_bytes");
+            assertThat(request(managementPort, "/actuator/prometheus", "HEAD").statusCode()).isEqualTo(200);
             assertThat(get(serverPort, "/actuator/prometheus").statusCode()).isEqualTo(401);
+        }
+
+        @Test
+        void deniesOtherMethodsOnMetricsEndpoint() throws Exception {
+            assertThat(request(managementPort, "/actuator/prometheus", "OPTIONS").statusCode()).isIn(401, 403);
+            assertThat(request(managementPort, "/actuator/prometheus", "POST").statusCode()).isIn(401, 403);
         }
 
         @Test
@@ -104,7 +111,12 @@ class ManagementSecurityConfigurationTest {
     }
 
     private static HttpResponse<String> get(int port, String path) throws Exception {
-        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).build();
+        return request(port, path, "GET");
+    }
+
+    private static HttpResponse<String> request(int port, String path, String method) throws Exception {
+        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
+                .method(method, HttpRequest.BodyPublishers.noBody()).build();
         return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
     }
 

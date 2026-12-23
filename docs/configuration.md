@@ -302,8 +302,8 @@ When the management port differs from the application port, the exposed `/actuat
 without authentication in all security modes. Configure Prometheus to scrape the management port (by default,
 `http://<host>:9464/actuator/prometheus`). Do not expose this port through public ingress; restrict access to
 Prometheus at the network level, for example with a Kubernetes NetworkPolicy. In `oidc` and `basic` modes,
-other actuator endpoints remain restricted, and Prometheus is not opened if the management and application ports
-are shared. The REST API security mode is unchanged.
+only GET and HEAD are permitted for Prometheus, other actuator endpoints remain restricted, and Prometheus is not
+opened if the management and application ports are shared. The REST API security mode is unchanged.
 
 ## Datasource Configuration
 
